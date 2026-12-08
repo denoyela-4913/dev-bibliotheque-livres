@@ -219,6 +219,11 @@ function buildFaces(book) {
     const where = ch.image ? (ch.imagePos || 'top') : 'none';
     const img = ch.image ? res(dir, ch.image) : null;
     const start = content.length;
+    if (ch.sheets) {                                     // pages à mise en page conservée (import PDF) : une page du PDF = une page du livre
+      (ch._sheets || []).forEach(svg => content.push({ type: 'sheet', ci, svg: svg.replace(/(\bhref=")(?!https?:|data:|blob:|\/|#)([^"]+)"/g, (m, a, u) => a + res(dir, u) + '"'), chTitle: ch.title }));
+      ch._first = content[start];
+      return;
+    }
     if (where === 'full') content.push({ type: 'plate', ci, src: img, caption: ch.caption || '', chTitle: ch.title });
     const blocks = [{ t: 'head', kicker: ch.kicker, title: ch.title }];
     if (where === 'top') blocks.push({ t: 'fig', src: img, caption: ch.caption, h: ch.imageHeight });
@@ -265,6 +270,11 @@ async function prepare(book) {
   if (book._faces) return;
   await Promise.all(book.chapters.map(async ch => {
     if (ch._md !== undefined) return;
+    if (ch.sheets) {
+      ch._md = '';
+      ch._sheets = await Promise.all(ch.sheets.map(f => getText(book.dir + f).catch(e => { console.warn(e); return ''; })));
+      return;
+    }
     try { ch._md = ch.text != null ? ch.text : (ch.file ? await getText(book.dir + ch.file) : ''); }
     catch (e) { console.warn(e); ch._md = `*(Texte introuvable : ${ch.file})*`; }
   }));
@@ -332,6 +342,11 @@ function pageEl(f, side) {
   (f.blocks || []).forEach(b => body.appendChild(blockNode(b)));
   return e;
 }
+function sheetEl(f, side) {
+  const e = h('div', `face page sheet ${side}`);
+  e.innerHTML = wrapShade(`<div class="sheet-body">${f.svg}</div><div class="pg-foot">${f.num ? `<span class="num">${f.num}</span>` : ''}</div>`);
+  return e;
+}
 function plateEl(f, side) {
   const e = h('div', `face page plate ${side}`);
   e.innerHTML = wrapShade(`<div class="plate-img"><img src="${esc(f.src)}" alt="${esc(f.caption)}"></div>${f.caption ? `<div class="plate-cap"><span>${typo(escText(f.caption))}</span></div>` : ''}<span class="plate-num">${f.num}</span>`);
@@ -343,6 +358,7 @@ function makeFace(f, side) {
     case 'back': return backEl(S.book);
     case 'endpaper': return endpaperEl(S.book, f.side);
     case 'plate': return plateEl(f, side);
+    case 'sheet': return sheetEl(f, side);
     default: return pageEl(f, side);
   }
 }

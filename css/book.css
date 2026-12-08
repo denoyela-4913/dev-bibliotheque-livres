@@ -197,6 +197,18 @@ body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-event
 .plate .plate-num { position: absolute; top: 12px; right: 16px; z-index: 2; font-size: 12px; color: #fff; background: rgba(0, 0, 0, .45); padding: 3px 8px; border-radius: 99px; }
 .face.left.plate .plate-num { right: auto; left: 16px; }
 
+/* page à mise en page conservée (import PDF) : un SVG par page, texte réel + images + filets aux positions du PDF */
+.sheet { padding: 26px 24px 4px; }
+.sheet .sheet-body { flex: 1; min-height: 0; position: relative; }
+.sheet .sheet-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; fill: currentColor; overflow: hidden; }
+.sheet .sheet-svg text { font-family: var(--font-body, Georgia, serif); }
+.sheet .sheet-svg .fb { font-family: var(--font-body, Georgia, serif); }
+.sheet .sheet-svg .fh { font-family: var(--font-hand, 'Caveat', 'Bradley Hand', 'Segoe Print', cursive); }
+.sheet .sheet-svg .fm { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+.sheet .sheet-svg image { fill: none; }
+.sheet .sheet-svg image.mul { mix-blend-mode: multiply; }
+.sheet .pg-foot { height: 24px; }
+
 /* ─────────── Couvertures & gardes ─────────── */
 .cover, .endpaper { position: absolute; inset: 0; overflow: hidden; }
 .cover { border-radius: 3px 10px 10px 3px; color: #fff; }

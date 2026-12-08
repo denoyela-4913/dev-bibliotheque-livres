@@ -10,7 +10,9 @@ Réglages facultatifs : un fichier du même nom en `.json` à côté du PDF.
     inbox/mon-livre.pdf
     inbox/mon-livre.json   →   {"title": "Mon titre", "author": "Moi", "theme": "cuir"}
 
-Clés reconnues : `id`, `title`, `author`, `subtitle`, `theme` (thème proposé par défaut), `accent`, `dedication`, `colophon`.
+Clés reconnues : `id`, `title`, `author`, `subtitle`, `theme` (thème proposé par défaut), `accent`, `dedication`, `colophon`, `layout`.
+
+`layout` : par défaut le script choisit seul. `true` = « mise en page conservée » (une page du PDF = une page du livre, images et texte aux mêmes places, pour les PDF composés : devoirs, plaquettes, collages) ; `false` = texte courant (chapitres et paragraphes repaginés par le site).
 
 Un PDF déjà importé et inchangé n'est pas retraité (on compare une empreinte). Pour forcer : `--force`.
 Un PDF scanné (pages = images) doit d'abord passer par un OCR (`ocrmypdf entree.pdf sortie.pdf`).

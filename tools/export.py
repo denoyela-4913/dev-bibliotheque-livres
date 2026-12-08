@@ -40,7 +40,7 @@ ABS = re.compile(r'^(https?:|data:|blob:|/)')
 def read_file(rel):
     p = ROOT / rel
     ext = p.suffix.lstrip('.').lower()
-    if ext in MIME:
+    if ext in MIME and not p.name.endswith('.sheet.svg'):          # *.sheet.svg = page à mise en page conservée : du texte
         return f'data:{MIME[ext]};base64,' + base64.b64encode(p.read_bytes()).decode('ascii')
     return p.read_text(encoding='utf-8')
 
@@ -78,7 +78,7 @@ def collect(ids, theme=None):
                 refs.append(p)
         in_md = []
         for ch in bk.get('chapters', []):
-            for p in (ch.get('image'), ch.get('file')):
+            for p in [ch.get('image'), ch.get('file')] + list(ch.get('sheets') or []):
                 if p:
                     refs.append(p)
             if ch.get('text') is not None:
@@ -89,6 +89,8 @@ def collect(ids, theme=None):
             txt = add(d + p)
             if txt is not None and not txt.startswith('data:'):
                 in_md += MD_IMG.findall(txt)
+                if p.endswith('.sheet.svg'):
+                    in_md += [h.lstrip('./') for h in re.findall(r'\bhref="([^"#]+)"', txt)]
         for p in in_md:
             if not ABS.match(p):
                 add(d + p)

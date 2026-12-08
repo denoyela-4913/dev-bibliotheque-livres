@@ -96,7 +96,12 @@ python3 tools/import_pdf.py --inbox                  # ou : importe tous les PDF
 **Le plus simple : dépose le PDF dans `inbox/`.** `serve.sh` / `serve.bat` l'importent au démarrage, et le workflow GitHub Pages à chaque `git push` : le livre apparaît tout seul dans la bibliothèque (voir `inbox/README.md` pour régler titre, auteur, thème avec un petit `.json` à côté du PDF).
 
 Le script retrouve le titre et l'auteur, retire en-têtes et numéros de page, reconstruit chapitres, sous-titres, paragraphes, listes, gras/italique, recolle les mots coupés, et extrait les images (y compris les figures vectorielles). Le résultat est un livre ordinaire que tu peux retoucher (`content/<id>/text/*.md`, `book.json`). Tant que `book.json` contient `"generated": true`, un PDF modifié remplace le livre ; supprime cette ligne pour figer tes retouches.
-Limites : PDF scannés (à passer par un OCR), colonnes multiples et tableaux aplatis, mise en page très décorée. La qualité dépend de la propreté du PDF : relis le résultat.
+Limites : PDF scannés (à passer par un OCR), colonnes multiples et tableaux aplatis. La qualité dépend de la propreté du PDF : relis le résultat.
+
+**Deux modes d'import**, choisis automatiquement :
+- *Texte courant* (romans, rapports, cours) : chapitres, paragraphes, images ; le site repagine le texte avec le thème choisi.
+- *Mise en page conservée* (devoirs, plaquettes, carnets : images posées à côté du texte, titres manuscrits, collages) : **une page du PDF = une page du livre**. Le texte (réel, sélectionnable), les images, les soulignés et les ornements restent exactement aux mêmes places ; seules les polices viennent du thème (corps) et de l'écriture manuscrite du site. Les fichiers sont dans `content/<id>/sheets/*.sheet.svg` et `img/`. Le texte caché sous un cadre blanc du PDF est ignoré.
+  Le script détecte tout seul les PDF composés (au moins la moitié des pages ont des images à côté du texte ou 3 images et plus). Pour forcer : `--layout` (mise en page conservée) ou `--flow` (texte courant) ; dans `inbox/`, `{"layout": true}` ou `{"layout": false}` dans le `.json` du PDF.
 
 ## Ajouter un livre à la main
 

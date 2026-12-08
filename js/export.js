@@ -16,7 +16,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const MIME = { svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif', avif: 'image/avif' };
 const ext = p => (p.split('?')[0].split('.').pop() || '').toLowerCase();
-const isImage = p => ext(p) in MIME;
+const isImage = p => ext(p) in MIME && !/\.sheet\.svg$/i.test(p);      // les pages à mise en page conservée (*.sheet.svg) sont du texte, pas des images
 const isRel = p => typeof p === 'string' && p && !/^(https?:|data:|blob:|\/)/.test(p);
 
 /* ───────── lecture d'un fichier du site (ou du bundle si on est déjà en mode autonome) ───────── */
@@ -55,13 +55,14 @@ async function collect(ids) {
     addRef(bk.cover && bk.cover.image); addRef(bk.back && bk.back.image); addRef(bk.cover && bk.cover.texture); addRef(bk.cover && bk.cover.textureBack);
     for (const ch of bk.chapters || []) {
       addRef(ch.image); addRef(ch.file);
+      for (const f of ch.sheets || []) addRef(f);                // pages à mise en page conservée (SVG)
     }
     const inMd = new Set();                                    // images appelées depuis un .md ou un texte en ligne
     const scan = md => { for (const m of String(md || '').matchAll(/!\[[^\]]*\]\(([^)\s]+)/g)) if (isRel(m[1])) inMd.add(m[1]); };
     for (const ch of bk.chapters || []) if (ch.text != null) scan(ch.text);
     for (const p of refs) {
       const txt = await add(dir + p);
-      if (txt != null && !isImage(p)) scan(txt);
+      if (txt != null && !isImage(p)) { scan(txt); if (/\.svg$/i.test(p)) for (const m of String(txt).matchAll(/\bhref="([^"#]+)"/g)) if (isRel(m[1])) inMd.add(m[1].replace(/^\.?\//, '')); }
     }
     for (const p of inMd) await add(dir + p);
   }

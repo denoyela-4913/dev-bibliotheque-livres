@@ -18,6 +18,11 @@ images (recadrées depuis la page), sommaire du PDF (ignoré : le site refait le
 Limites : un PDF scanné (pages = images) n'a pas de texte → passe-le d'abord par un OCR (ocrmypdf) ; les figures
 dessinées en vectoriel ne sont pas extraites ; les tableaux et colonnes multiples sont aplatis.
 
+Deux modes, choisis automatiquement :
+  • texte courant (défaut) : chapitres et paragraphes, repaginés par le site ;
+  • mise en page conservée (PDF composés : images posées à côté du texte, collages, plaquettes) : 1 page du PDF = 1 page
+    du livre, texte / images / filets aux mêmes places (sheets/*.sheet.svg).   --layout ou --flow pour forcer l'un ou l'autre.
+
 Le résultat est un livre normal (content/<id>/book.json + text/*.md + img/*) que tu peux retoucher à la main.
 Un livre marqué "generated": true est remplacé quand le PDF change ; supprime cette ligne pour le figer.
 """
@@ -86,6 +91,8 @@ def make_lines(chars):
     rest = [g for g in cl if g not in caps]
     for g in caps:
         c = [x for x in g['chars'] if x['text'].strip()]
+        if not c:                                          # groupe d'espaces / de caractères invisibles : rien à rattacher
+            continue
         span = (c[0]['top'] - med * 2.2, c[0]['bottom'] - med * .6)          # la lettrine descend sur 2-3 lignes : la 1re ligne est la plus haute
         cand = [r for r in rest if span[0] <= min(x['top'] for x in r['chars']) <= span[1] and c[0]['x1'] - 4 <= min(x['x0'] for x in r['chars']) <= c[0]['x1'] + med * 1.5]
         if cand and not any(r for r in rest if r is not g and abs(r['yc'] - g['yc']) < c[0]['size'] * .3 and len(r['chars']) < 1):
@@ -489,7 +496,299 @@ def build(pdf_path, opts):
     return meta, title, subtitle, author, chapters, pages, skip, title_page
 
 
+# ───────────────────────── mode « mise en page fidèle » ─────────────────────────
+# Pour les PDF composés (images flottantes, texte autour des images, titres en police manuscrite : devoirs, magazines,
+# carnets, plaquettes…) : le texte « au fil de l'eau » casserait tout. Ici chaque page du PDF devient UNE page du livre,
+# un petit SVG où le texte (réel, sélectionnable), les images et les filets restent exactement aux mêmes endroits.
+# Les polices viennent du thème (corps) ou du carnet (écriture manuscrite) ; la largeur de chaque ligne est conservée.
+SCRIPT_FONT = re.compile(r'hand|script|brush|bradley|segoe ?print|ink ?free|comic|chalk|marker|callig|cursive|kristen|mistral', re.I)
+MONO_FONT = re.compile(r'courier|consol|mono', re.I)
+SHEET_PX = 2.4                 # résolution des images recadrées (pixels par point PDF) : net jusqu'au zoom ×3
+
+
+def font_class(name):
+    n = re.sub(r'^[A-Z]{6}\+', '', name or '')
+    return 'h' if SCRIPT_FONT.search(n) else 'm' if MONO_FONT.search(n) else 'b'
+
+
+def css_color(col):
+    """couleur PDF → #rrggbb ; None pour le noir (= encre du thème) """
+    try:
+        if col is None or isinstance(col, str):
+            return None
+        if isinstance(col, (int, float)):
+            col = (col,)
+        col = tuple(float(x) for x in col)
+        if len(col) == 1:
+            r = g = b = col[0]
+        elif len(col) == 3:
+            r, g, b = col
+        elif len(col) == 4:
+            c, m, y, k = col; r, g, b = (1 - min(1, x + k) for x in (c, m, y))
+        else:
+            return None
+    except Exception:
+        return None
+    if max(r, g, b) < .22:
+        return None
+    return '#%02x%02x%02x' % tuple(max(0, min(255, round(x * 255))) for x in (r, g, b))
+
+
+def xml(t):
+    return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+
+def white_edges(im, thr=238, share=.9):
+    """vrai si le pourtour de l'image est (presque) blanc : photo détourée, logo… """
+    g = im.convert('L'); w, h = g.size
+    if w < 8 or h < 8:
+        return False
+    edge = list(g.crop((0, 0, w, 2)).getdata()) + list(g.crop((0, h - 2, w, h)).getdata()) + list(g.crop((0, 0, 2, h)).getdata()) + list(g.crop((w - 2, 0, w, h)).getdata())
+    return sum(1 for v in edge if v >= thr) / len(edge) >= share
+
+
+def sheet_lines(page):
+    """lignes de texte de la page, avec positions exactes, ligne de base et séquences de style"""
+    out = []
+    for l in make_lines(page.chars):
+        cs = sorted([c for c in l['chars'] if c.get('upright', True)], key=lambda c: c['x0'])
+        if not any(c['text'].strip() for c in cs):
+            continue
+        seq, prev = [], None
+        for c in cs:
+            t = re.sub(r'\(cid:(?:127|149|183)\)', '•', c['text']); t = re.sub(r'\(cid:\d+\)', '', t)
+            if prev is not None and not t.isspace() and not prev['text'].isspace() and c['x0'] - prev['x1'] > max(c['size'], prev['size']) * .2:
+                seq.append((' ', prev))
+            seq.append((t, c)); prev = c
+        while seq and seq[0][0].isspace():
+            seq.pop(0)
+        while seq and seq[-1][0].isspace():
+            seq.pop()
+        if not seq:
+            continue
+        runs = []
+        for t, c in seq:
+            fn = c.get('fontname', '')
+            key = (font_class(fn), bool(BOLD.search(fn)), bool(ITAL.search(fn)), round(c['size'] * 2) / 2, css_color(c.get('non_stroking_color')))
+            if runs and runs[-1][0] == key:
+                runs[-1][1] += t
+            else:
+                runs.append([key, t])
+        real = [c for t, c in seq if t.strip()]
+        base = sorted(page.height - c['matrix'][5] for c in real if c.get('matrix'))
+        baseline = base[len(base) // 2] if base else l['bottom'] - .2 * real[0]['size']
+        x0 = min(c['x0'] for c in real); x1 = max(c['x1'] for c in real)
+        out.append({'x0': x0, 'x1': x1, 'top': l['top'], 'bottom': l['bottom'], 'base': baseline, 'runs': runs,
+                    'size': max(r[0][3] for r in runs), 'text': ''.join(r[1] for r in runs)})
+    out.sort(key=lambda l: (round(l['base'] / 2), l['x0']))
+    return out
+
+
+def sheet_shapes(page):
+    """filets (soulignés, séparateurs) et aplats de couleur ; les fonds blancs sont ignorés"""
+    shapes = []
+    for o in page.rects:
+        w, h = o['x1'] - o['x0'], o['bottom'] - o['top']
+        col = css_color(o.get('non_stroking_color'))
+        if not o.get('fill'):
+            continue
+        if col is None and (o.get('non_stroking_color') in (1, 1.0, (1,), (1.0,), (1, 1, 1), (1.0, 1.0, 1.0)) or (isinstance(o.get('non_stroking_color'), (int, float)) and o['non_stroking_color'] > .9)):
+            continue
+        if col is not None and all(int(col[i:i + 2], 16) > 245 for i in (1, 3, 5)):
+            continue
+        if w > .95 * page.width and h > .95 * page.height:
+            continue
+        shapes.append({'x': o['x0'], 'y': o['top'], 'w': max(w, .6), 'h': max(h, .6), 'fill': col})
+    return shapes
+
+
+def sheet_figures(page):
+    """ornements dessinés en vectoriel (fleurons, cadres…) : regroupés puis recadrés en image (fond blanc → transparent à l'affichage)"""
+    boxes = []
+    for o in page.curves:
+        w, h = o['x1'] - o['x0'], o['bottom'] - o['top']
+        if w < 1 and h < 1:
+            continue
+        boxes.append([o['x0'], o['top'], o['x1'], o['bottom']])
+    changed = True
+    while changed:
+        changed = False
+        out = []
+        for b in boxes:
+            for o in out:
+                if b[0] <= o[2] + 8 and b[2] >= o[0] - 8 and b[1] <= o[3] + 8 and b[3] >= o[1] - 8:
+                    o[0], o[1], o[2], o[3] = min(o[0], b[0]), min(o[1], b[1]), max(o[2], b[2]), max(o[3], b[3]); changed = True; break
+            else:
+                out.append(list(b))
+        boxes = out
+    return [(max(0, b[0] - 2), max(0, b[1] - 2), min(page.width, b[2] + 2), min(page.height, b[3] + 2)) for b in boxes if (b[2] - b[0]) > 12 or (b[3] - b[1]) > 12]
+
+
+def looks_composed(pages):
+    """vrai si le PDF est une page « composée » plutôt qu'un texte courant : images posées à côté du texte, collages"""
+    judged = side = 0
+    for p in pages:
+        if not p['lines'] and not p['imgs']:
+            continue
+        judged += 1
+        imgs = [i['bbox'] for i in p['imgs'] if i.get('sig')]
+        if len(imgs) >= 3:
+            side += 1; continue
+        for b in imgs:
+            near = [l for l in p['lines'] if l.bottom > b[1] and l.top < b[3]]
+            beside = [l for l in near if l.x1 < b[0] + 4 or l.x0 > b[2] - 4]
+            if len(beside) >= 3:
+                side += 1; break
+    return judged >= 2 and side / judged >= .5
+
+
+def build_sheets(pdf_path, bdir, opts):
+    """écrit sheets/pNN.svg + img/ ; renvoie (meta, titre, pages[{n, svg, heading}])"""
+    pages = []
+    with pdfplumber.open(str(pdf_path)) as pdf:
+        meta = pdf.metadata or {}
+        raw = []
+        for pn, pg in enumerate(pdf.pages):
+            try:
+                lines = sheet_lines(pg)
+            except Exception as e:
+                print(f'  ! page {pn + 1} : texte non lu ({e})'); lines = []
+            imgs = []
+            for im in pg.images:
+                w, h = im['x1'] - im['x0'], im['bottom'] - im['top']
+                if w < 14 or h < 14 or w * h > .92 * pg.width * pg.height:
+                    continue
+                imgs.append({'bb': (max(0, im['x0']), max(0, im['top']), min(pg.width, im['x1']), min(pg.height, im['bottom'])), 'mul': False})
+            for bb in sheet_figures(pg):
+                imgs.append({'bb': bb, 'mul': True})
+            # texte caché (sous un cadre blanc, hors de la zone visible…) : on ne garde que les lignes qui laissent de l'encre sur la page rendue
+            bm = pg.to_image(resolution=72 * SHEET_PX).original.convert('L')
+            vis = []
+            for l in lines:
+                box = (max(0, int(l['x0'] * SHEET_PX)), max(0, int(l['top'] * SHEET_PX)), min(bm.width, int(l['x1'] * SHEET_PX) + 1), min(bm.height, int(l['bottom'] * SHEET_PX) + 1))
+                if box[2] <= box[0] or box[3] <= box[1]:
+                    continue
+                hist = bm.crop(box).histogram()
+                ink = sum(hist[:215]) / max(1, sum(hist))
+                if ink >= .015:
+                    vis.append(l)
+            if len(vis) < len(lines):
+                print(f'  ⓘ page {pn + 1} : {len(lines) - len(vis)} ligne(s) de texte cachée(s) sous un cadre ignorée(s)')
+            raw.append({'pg': pg, 'lines': vis, 'imgs': imgs, 'shapes': sheet_shapes(pg)})
+        # cadrage commun : la zone qui contient tout le contenu de toutes les pages, + une petite marge
+        xs0, ys0, xs1, ys1 = [], [], [], []
+        for r in raw:
+            for l in r['lines']:
+                xs0.append(l['x0']); xs1.append(l['x1']); ys0.append(l['top']); ys1.append(l['bottom'])
+            for i in r['imgs']:
+                xs0.append(i['bb'][0]); ys0.append(i['bb'][1]); xs1.append(i['bb'][2]); ys1.append(i['bb'][3])
+        W, H = raw[0]['pg'].width, raw[0]['pg'].height
+        m = 10
+        X0 = max(0, min(xs0, default=0) - m); Y0 = max(0, min(ys0, default=0) - m)
+        X1 = min(W, max(xs1, default=W) + m); Y1 = min(H, max(ys1, default=H) + m)
+        (bdir / 'sheets').mkdir(parents=True, exist_ok=True); (bdir / 'img').mkdir(exist_ok=True)
+        body_sz = sorted(l['size'] for r in raw for l in r['lines'])
+        body = body_sz[len(body_sz) // 2] if body_sz else 12
+        for pn, r in enumerate(raw):
+            pg = r['pg']
+            parts = []
+            if r['imgs']:
+                bitmap = pg.to_image(resolution=72 * SHEET_PX).original.convert('RGB')
+                for k, im in enumerate(sorted(r['imgs'], key=lambda i: (i['bb'][1], i['bb'][0])), 1):
+                    b = im['bb']
+                    crop = bitmap.crop((round(b[0] * SHEET_PX), round(b[1] * SHEET_PX), round(b[2] * SHEET_PX), round(b[3] * SHEET_PX)))
+                    name = f'img/p{pn + 1:02d}-{k}.jpg'
+                    crop.save(bdir / name, 'JPEG', quality=84, optimize=True)
+                    mul = im['mul'] or white_edges(crop)          # fond blanc → se fond dans le papier du thème (multiply)
+                    parts.append(f'<image href="{name}" x="{b[0]:.1f}" y="{b[1]:.1f}" width="{b[2] - b[0]:.1f}" height="{b[3] - b[1]:.1f}" preserveAspectRatio="none"{" class=\"mul\"" if mul else ""}/>')
+            for sh in r['shapes']:
+                parts.append(f'<rect x="{sh["x"]:.1f}" y="{sh["y"]:.1f}" width="{sh["w"]:.1f}" height="{sh["h"]:.1f}"' + (f' fill="{sh["fill"]}"' if sh['fill'] else '') + '/>')
+            for l in r['lines']:
+                tspans = []
+                for (fc, bold, ital, size, col), t in l['runs']:
+                    sz = size * (1.08 if fc == 'h' else 1)
+                    at = f' class="f{fc}" font-size="{sz:g}"' + (' font-weight="700"' if bold else '') + (' font-style="italic"' if ital else '') + (f' fill="{col}"' if col else '')
+                    tspans.append(f'<tspan{at}>{xml(t)}</tspan>')
+                w = l['x1'] - l['x0']
+                parts.append(f'<text x="{l["x0"]:.1f}" y="{l["base"]:.1f}" textLength="{w:.1f}" lengthAdjust="spacingAndGlyphs" xml:space="preserve">{"".join(tspans)}</text>')
+            svg = (f'<svg xmlns="http://www.w3.org/2000/svg" class="sheet-svg" viewBox="{X0:.1f} {Y0:.1f} {X1 - X0:.1f} {Y1 - Y0:.1f}" '
+                   f'role="img" aria-label="Page {pn + 1}">' + ''.join(parts) + '</svg>\n')
+            fn = f'sheets/p{pn + 1:02d}.sheet.svg'
+            (bdir / fn).write_text(svg, encoding='utf-8')
+            # titre de la page : plus grosse ligne dans le haut de la page, si nettement plus grande que le corps
+            top = [l for l in r['lines'] if l['top'] < Y0 + .3 * (Y1 - Y0)]
+            head = ''
+            if top:
+                big = max(top, key=lambda l: l['size'])
+                if big['size'] >= body * 1.4:
+                    grp = [l for l in sorted(top, key=lambda l: l['top']) if abs(l['size'] - big['size']) < .6 and abs(l['top'] - big['top']) < big['size'] * 3.2]
+                    head = re.sub(r'\s+', ' ', ' '.join(l['text'] for l in grp)).strip()
+            pages.append({'n': pn + 1, 'file': fn, 'heading': head,
+                          'words': sum(words(l['text']) for l in r['lines']), 'size': max((l['size'] for l in r['lines']), default=0),
+                          'text': ' '.join(l['text'] for l in r['lines'])})
+    return meta, pages
+
+
+def write_layout_book(pdf_path, bid, opts, theme_default='grimoire'):
+    bdir = CONTENT / bid
+    if bdir.exists():
+        shutil.rmtree(bdir)
+    bdir.mkdir(parents=True)
+    meta, pages = build_sheets(pdf_path, bdir, opts)
+    themes = []
+    try:
+        themes = json.loads((CONTENT / 'themes.json').read_text(encoding='utf-8'))['themes']
+    except Exception:
+        pass
+    theme = opts.get('theme') or theme_default
+    sw = next((t.get('swatch') for t in themes if t['id'] == theme), '#c9944f')
+    title = (meta.get('Title') or '').strip()
+    if not title or re.search(r'\.(docx?|indd|pdf|tex|odt)$|^untitled|^microsoft', title, re.I):
+        title = pages[0]['heading'] or Path(pdf_path).stem.replace('_', ' ').replace('-', ' ').strip().capitalize()
+    title = opts.get('title') or title
+    author = opts.get('author') if opts.get('author') is not None else (meta.get('Author') or '').strip()
+    # chapitres : une nouvelle page-titre ouvre un chapitre, les pages sans titre prolongent le précédent
+    chs = []
+    for pg in pages:
+        if pg['heading'] or not chs:
+            chs.append({'title': pg['heading'] or title, 'pages': [pg]})
+        else:
+            chs[-1]['pages'].append(pg)
+    out = []
+    for c in chs:
+        a, z = c['pages'][0]['n'], c['pages'][-1]['n']
+        out.append({'title': c['title'], 'kicker': f'Page {a}' if a == z else f'Pages {a}–{z}', 'sheets': [p['file'] for p in c['pages']]})
+    sha = hashlib.sha1(Path(pdf_path).read_bytes()).hexdigest()
+    short = title if len(title) <= 16 else (title.split(' ')[0] if len(title.split(' ')[0]) > 3 else title[:16])
+    book = {'title': title, 'short': short, 'author': author, 'genre': 'Importé depuis un PDF (mise en page conservée)',
+            'theme': theme, 'accent': sw, 'cover': {'label': ''}, 'layout': 'sheets',
+            'chapters': out, 'source': {'pdf': Path(pdf_path).name, 'sha1': sha}, 'generated': True}
+    if not author:
+        book.pop('author')
+    for k in ('dedication', 'colophon', 'genre', 'short', 'accent', 'subtitle'):
+        if opts.get(k) is not None:
+            book[k] = opts[k]
+    (bdir / 'book.json').write_text(json.dumps(book, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    lib_path = CONTENT / 'library.json'
+    lib = json.loads(lib_path.read_text(encoding='utf-8')) if lib_path.exists() else {'books': []}
+    if bid not in lib['books']:
+        lib['books'].append(bid)
+        lib_path.write_text(json.dumps(lib, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    nimg = len(list((bdir / 'img').glob('*.jpg')))
+    print(f"  → content/{bid}/  « {title} »  {len(pages)} page(s) à la mise en page conservée, {len(out)} chapitre(s), {nimg} image(s), thème {theme}")
+    return book
+
+
 def write_book(pdf_path, bid, opts, theme_default='grimoire'):
+    mode = opts.get('layout', 'auto')                      # true / false / "auto" (détection)
+    if mode is True or mode == 'true':
+        return write_layout_book(pdf_path, bid, {k: v for k, v in opts.items() if k != 'layout'}, theme_default)
+    if mode == 'auto':
+        _, pgs, _ = read_pdf(pdf_path)
+        if looks_composed(pgs):
+            print('  ⓘ PDF composé (images posées à côté du texte) : mise en page conservée page par page  [--flow pour forcer le texte courant]')
+            return write_layout_book(pdf_path, bid, {k: v for k, v in opts.items() if k != 'layout'}, theme_default)
+    opts = {k: v for k, v in opts.items() if k != 'layout'}
     meta, title, subtitle, author, chapters, pages, skip, title_page = build(pdf_path, opts)
     bdir = CONTENT / bid
     if bdir.exists():
@@ -581,11 +880,17 @@ def main():
     ap.add_argument('--inbox', nargs='?', const='inbox', help='dossier de PDF à importer (défaut : inbox/)')
     ap.add_argument('--id'); ap.add_argument('--theme'); ap.add_argument('--title'); ap.add_argument('--author')
     ap.add_argument('--force', action='store_true', help='réimporte même si le PDF n\'a pas changé')
+    g = ap.add_mutually_exclusive_group()
+    g.add_argument('--layout', action='store_true', help='conserve la mise en page : 1 page du PDF = 1 page du livre (images et texte aux mêmes places)')
+    g.add_argument('--flow', action='store_true', help='texte courant (chapitres, paragraphes) même si le PDF a l\'air composé')
     a = ap.parse_args()
 
     jobs = []
     for p in a.pdf:
-        jobs.append((Path(p), a.id or slug(Path(p).stem), {k: getattr(a, k) for k in ('theme', 'title', 'author') if getattr(a, k)}))
+        o = {k: getattr(a, k) for k in ('theme', 'title', 'author') if getattr(a, k)}
+        if a.layout: o['layout'] = True
+        if a.flow: o['layout'] = False
+        jobs.append((Path(p), a.id or slug(Path(p).stem), o))
     if a.inbox:
         d = Path(a.inbox) if os.path.isabs(a.inbox) else ROOT / a.inbox
         d.mkdir(exist_ok=True)
