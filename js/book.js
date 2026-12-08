@@ -33,6 +33,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const escText = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+const BUILD = '2026-12-08c';          // identique dans js/export.js : l'export refuse de tourner si les deux fichiers ne sont pas de la même version
 const embedded = k => BUNDLE && typeof BUNDLE.files[k] === 'string' ? BUNDLE.files[k] : null;
 const res = (dir, p) => {
   if (/^(https?:|data:|blob:|\/)/.test(p)) return p;
@@ -789,7 +790,7 @@ async function init() {
   const id = S.lib.some(b => b.id === hs.id) ? hs.id : (S.lib.some(b => b.id === last) ? last : S.lib[0].id);
   await openBook(id, { where: hs.id === id ? hs.where : undefined });
 }
-Object.assign(window.LivreApp, { state: S, makeFace, setLoading, effTheme });
+Object.assign(window.LivreApp, { build: BUILD, state: S, makeFace, setLoading, effTheme });
 window.LivreApp.ready = init();
 
 })();

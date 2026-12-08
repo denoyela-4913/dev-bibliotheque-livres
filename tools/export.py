@@ -83,6 +83,15 @@ def collect(ids, theme=None):
                     refs.append(p)
             if ch.get('text') is not None:
                 in_md += MD_IMG.findall(ch['text'])
+        def walk(v):                                  # filet de sécurité : tout chemin « dossier/fichier.ext » cité dans book.json
+            if isinstance(v, str):
+                if re.fullmatch(r'[\w.-]+(/[\w.-]+)+\.\w{2,5}', v) and v not in refs:
+                    refs.append(v)
+            elif isinstance(v, list):
+                for x in v: walk(x)
+            elif isinstance(v, dict):
+                for x in v.values(): walk(x)
+        walk(bk)
         for p in refs:
             if ABS.match(p):
                 continue

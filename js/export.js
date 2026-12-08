@@ -57,6 +57,13 @@ async function collect(ids) {
       addRef(ch.image); addRef(ch.file);
       for (const f of ch.sheets || []) addRef(f);                // pages à mise en page conservée (SVG)
     }
+    /* filet de sécurité : tout chemin relatif « dossier/fichier.ext » cité n'importe où dans book.json est embarqué,
+       même sous une clé que cette version ne connaît pas */
+    (function walk(v) {
+      if (typeof v === 'string') { if (/^[\w.-]+(\/[\w.-]+)+\.\w{2,5}$/.test(v)) addRef(v); }
+      else if (Array.isArray(v)) v.forEach(walk);
+      else if (v && typeof v === 'object') Object.values(v).forEach(walk);
+    })(bk);
     const inMd = new Set();                                    // images appelées depuis un .md ou un texte en ligne
     const scan = md => { for (const m of String(md || '').matchAll(/!\[[^\]]*\]\(([^)\s]+)/g)) if (isRel(m[1])) inMd.add(m[1]); };
     for (const ch of bk.chapters || []) if (ch.text != null) scan(ch.text);
@@ -154,9 +161,13 @@ window.addEventListener('afterprint', () => { if (!PRINT_MODE) removePrintRoot()
 
 /* ───────── interface ───────── */
 const slug = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'livre';
+const BUILD = '2026-12-08c';
 async function run(label, job) {
   A.setLoading(true, label);
-  try { await job(); } catch (e) { console.error(e); toast('Export impossible : ' + String(e.message || e).replace(/</g, '&lt;')); }
+  try {
+    if (A.build !== BUILD) throw new Error("le site mélange d'anciens et de nouveaux fichiers (cache du navigateur). Recharge la page sans cache : Ctrl+Maj+R (Cmd+Maj+R sur Mac), ou lance le site avec ./serve.sh");
+    await job();
+  } catch (e) { console.error(e); toast('Export impossible : ' + String(e.message || e).replace(/</g, '&lt;')); }
   finally { A.setLoading(false); }
 }
 const actions = {

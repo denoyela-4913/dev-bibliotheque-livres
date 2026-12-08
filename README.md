@@ -149,6 +149,8 @@ Le livre est dessiné comme un vrai volume (`css/volume.css`, piloté par `js/bo
 
 ## Exporter (HTML autonome, PDF)
 
+**Après une mise à jour du site (nouveau zip) :** lance le site avec `./serve.sh` (ou `serve.bat`), qui utilise `tools/serve.py`, un serveur sans cache. Avec `python3 -m http.server`, le navigateur peut garder d'anciens `.js` : l'export HTML sort alors incomplet (pages blanches, fichier trop léger). Le bouton Exporter vérifie maintenant que `book.js` et `export.js` sont de la même version et, sinon, demande de recharger avec Ctrl+Maj+R.
+
 **Depuis le site** : bouton **Exporter** en haut à droite.
 - *Ce livre en PDF* : une page par face (couverture, gardes, sommaire cliquable, pages, dos). Le navigateur ouvre sa fenêtre d'impression : choisis « Enregistrer au format PDF » (taille de page déjà réglée, pas de marges ; en-têtes et pieds de page du navigateur à décocher s'ils apparaissent).
 - *Ce livre en page HTML autonome* : télécharge un seul `.html` (textes, images, CSS et JS embarqués). Double-clic, hors ligne, sans serveur ; on peut l'envoyer par mail.
