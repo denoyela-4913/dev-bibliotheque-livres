@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3b8"/><stop offset=".6" stop-color="#ffc9a0"/><stop offset="1" stop-color="#ffb08a"/></linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b8fa3"/><stop offset="1" stop-color="#17586c"/></linearGradient>
+  </defs>
+  <rect width="720" height="420" fill="url(#sky)"/>
+  <circle cx="570" cy="190" r="74" fill="#fff3c4" opacity=".95"/><circle cx="570" cy="190" r="104" fill="#fff3c4" opacity=".25"/>
+  <g fill="#fff" opacity=".7"><ellipse cx="150" cy="80" rx="80" ry="16"/><ellipse cx="200" cy="64" rx="50" ry="14"/><ellipse cx="460" cy="110" rx="70" ry="12"/></g>
+  <path d="M0 250 L90 224 L170 244 L260 214 L340 246 L720 246 L720 270 L0 270Z" fill="#7c6a86" opacity=".7"/>
+  <rect y="250" width="720" height="170" fill="url(#sea)"/>
+  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75">
+    <path d="M30 290 q14 -10 28 0 t28 0 t28 0"/><path d="M480 276 q14 -10 28 0 t28 0 t28 0 t28 0"/>
+    <path d="M90 340 q16 -12 32 0 t32 0 t32 0"/><path d="M420 350 q16 -12 32 0 t32 0 t32 0 t32 0"/>
+    <path d="M250 392 q16 -12 32 0 t32 0 t32 0"/><path d="M560 390 q16 -12 32 0 t32 0 t32 0"/>
+  </g>
+  <rect x="520" y="262" width="100" height="6" rx="3" fill="#ffe9a8" opacity=".6"/><rect x="536" y="278" width="68" height="5" rx="2.5" fill="#ffe9a8" opacity=".5"/>
+  <!-- ferry -->
+  <g transform="translate(230 170)">
+    <path d="M0 90 L250 90 L222 142 L36 142Z" fill="#b8352b"/>
+    <path d="M14 110 H240" stroke="#fff" stroke-width="5"/>
+    <rect x="30" y="52" width="170" height="40" fill="#fff"/>
+    <rect x="62" y="22" width="100" height="32" fill="#f4efe4"/>
+    <g fill="#37606e"><rect x="42" y="62" width="22" height="16" rx="3"/><rect x="74" y="62" width="22" height="16" rx="3"/><rect x="106" y="62" width="22" height="16" rx="3"/><rect x="138" y="62" width="22" height="16" rx="3"/><rect x="168" y="62" width="22" height="16" rx="3"/>
+      <rect x="76" y="30" width="18" height="12" rx="2"/><rect x="104" y="30" width="18" height="12" rx="2"/><rect x="132" y="30" width="18" height="12" rx="2"/></g>
+    <rect x="112" y="-8" width="24" height="34" fill="#2c4a58"/><rect x="112" y="-8" width="24" height="8" fill="#b8352b"/>
+    <path d="M100 -2 q-20 -22 -50 -26 M104 -14 q-22 -20 -60 -18" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".65"/>
+  </g>
+  <!-- mouettes -->
+  <g fill="none" stroke="#3b3b4a" stroke-width="3" stroke-linecap="round"><path d="M100 150 q14 -14 28 0 q14 -14 28 0"/><path d="M180 112 q10 -10 20 0 q10 -10 20 0"/><path d="M620 90 q10 -10 20 0 q10 -10 20 0"/></g>
+</svg>

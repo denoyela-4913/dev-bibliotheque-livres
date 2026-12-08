@@ -1,0 +1,27 @@
+{
+  "title": "Le Grimoire des Brumes",
+  "short": "Grimoire",
+  "subtitle": "Bestiaire & légendes du marais d'Aelmor",
+  "author": "Maître Orlen Vael",
+  "genre": "Fantasy · Bestiaire",
+  "theme": "grimoire",
+  "accent": "#d6ae52",
+  "cover": { "image": "img/cover.svg", "label": "Tome premier" },
+  "dedication": "À celles et ceux qui osent marcher dans la brume.",
+  "back": {
+    "text": "Quarante hivers d'observations sur les berges d'Aelmor, là où la brume ne se lève jamais tout à fait.\n\nCréatures, herbes, présages et une carte tracée de mémoire : tout ce qu'il faut savoir avant de s'aventurer dans le marais."
+  },
+  "colophon": "Composé à la chandelle, relié de cuir, achevé au solstice d'hiver.",
+  "chapters": [
+    { "title": "Avant-propos", "kicker": "Au lecteur", "file": "text/00-avant-propos.md" },
+    { "title": "La Lune des Marais", "kicker": "Chapitre I", "file": "text/01-lune.md",
+      "image": "img/lune.svg", "imagePos": "top", "caption": "La marée d'argent, vue depuis la berge ouest." },
+    { "title": "Le Spectre des Roseaux", "kicker": "Chapitre II", "file": "text/02-spectre.md",
+      "image": "img/spectre.svg", "imagePos": "top", "caption": "Il porte une lanterne dont la flamme ne vacille jamais." },
+    { "title": "Herbier des Brumes", "kicker": "Chapitre III", "file": "text/03-herbier.md",
+      "image": "img/herbier.svg", "imagePos": "bottom", "caption": "Brumelle, cloche-lune et chapeau-de-spectre." },
+    { "title": "Carte du marais", "kicker": "Chapitre IV", "file": "text/04-carte.md",
+      "image": "img/carte.svg", "imagePos": "full", "caption": "Carte du marais d'Aelmor, dessinée de mémoire par l'auteur." },
+    { "title": "La dernière lanterne", "kicker": "Épilogue", "file": "text/05-epilogue.md" }
+  ]
+}

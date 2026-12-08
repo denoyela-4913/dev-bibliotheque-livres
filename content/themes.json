@@ -1,0 +1,44 @@
+{
+  "themes": [
+    {
+      "id": "grimoire",
+      "name": "Grimoire",
+      "desc": "Cuir bordeaux et or, papier jauni",
+      "swatch": "#7a1f2e",
+      "coverTexture": "themes/grimoire/toile.jpg",
+      "coverTextureBack": "themes/grimoire/dos.jpg",
+      "coverShade": 0.1,
+      "coverFit": "cover"
+    },
+    {
+      "id": "cuir",
+      "name": "Vieux traité",
+      "desc": "Plein cuir brun, nerfs, gardes marbrées",
+      "swatch": "#8a5a34"
+    },
+    {
+      "id": "manuscrit",
+      "name": "Manuscrit",
+      "desc": "Vélin, rubriques rouges, reliure verte",
+      "swatch": "#2f6244"
+    },
+    {
+      "id": "nuit",
+      "name": "Nuit bleue",
+      "desc": "Toile bleu profond, cadre doré, papier ivoire",
+      "swatch": "#1f4286"
+    },
+    {
+      "id": "carnet",
+      "name": "Carnet de voyage",
+      "desc": "Kraft, écriture à la main",
+      "swatch": "#c8996a"
+    },
+    {
+      "id": "renard",
+      "name": "Livre d'enfant",
+      "desc": "Couleurs vives, grandes lettres",
+      "swatch": "#e8833a"
+    }
+  ]
+}

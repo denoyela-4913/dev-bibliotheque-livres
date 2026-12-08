@@ -1,0 +1,69 @@
+/* ════════════════════════════════════════════════════════════
+   volume.css — le « corps » du livre : plats de couverture, tranche des pages
+   qui s'épaissit d'un côté et s'amincit de l'autre à mesure qu'on tourne les pages,
+   ombre portée, courbure des pages près de la tranche.
+
+   Piloté par js/book.js (afterMove) via :
+     data-s="start|mid|end" sur .book-pos   état : fermé (début), ouvert, fermé (fin)
+     --sl / --sr                            épaisseur de la pile de pages à gauche / à droite
+
+   Variables que les thèmes peuvent définir :
+     --board-bg      matière des plats (cuir, toile…)
+     --stack-a/-b    traits sombre / clair des tranches de pages
+     --stack-edge    ombre de fin de tranche
+   ════════════════════════════════════════════════════════════ */
+
+.book-pos { --B: var(--HARD); --spine: var(--PW); }
+.book-pos.single { --spine: 0px; }
+
+.vol { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.vol i {
+  position: absolute; display: block;
+}
+
+/* plats de couverture (ce qu'on voit derrière et autour des pages) */
+.v-board {
+  top: calc(var(--B) * -1); bottom: calc(var(--B) * -1);
+  left: calc((var(--sl, 0px) + var(--B)) * -1); right: calc((var(--sr, 0px) + var(--B)) * -1);
+  border-radius: 6px;
+  background: var(--board-bg, linear-gradient(145deg, #5a2a20, #2c130e));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .10), inset 0 2px 2px rgba(255, 255, 255, .14), inset 0 -3px 5px rgba(0, 0, 0, .35),
+    0 2px 3px rgba(0, 0, 0, .55), 0 14px 24px rgba(0, 0, 0, .42);
+}
+/* bloc de pages : tranches vues d'au-dessus, entre les pages et le plat */
+.v-block {
+  top: -2px; bottom: -2px;
+  left: calc(var(--sl, 0px) * -1); right: calc(var(--sr, 0px) * -1);
+  border-radius: 2px;
+  background:
+    linear-gradient(90deg, var(--stack-edge, rgba(30, 15, 5, .62)) 0, transparent 9px, transparent calc(100% - 9px), var(--stack-edge, rgba(30, 15, 5, .62)) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, .18), transparent 4px, transparent calc(100% - 4px), rgba(0, 0, 0, .22)),
+    repeating-linear-gradient(90deg, var(--stack-a, #8a6c3f) 0 1px, var(--stack-b, #e7d6a6) 1px 2.6px);
+}
+
+/* livre fermé : un seul côté est visible, la pile de pages dépasse du plat */
+.book-pos[data-s="start"] .v-board, .book-pos[data-s="start"] .v-block { left: var(--spine); }
+.book-pos[data-s="end"]   .v-board, .book-pos[data-s="end"]   .v-block { right: var(--spine); }
+.book-pos[data-s="start"] .v-board { border-radius: 4px 7px 7px 4px; }
+.book-pos[data-s="end"]   .v-board { border-radius: 7px 4px 4px 7px; }
+
+/* plats de couverture : débord seulement quand le livre est fermé */
+.leaf.hard { transition: transform var(--flip) cubic-bezier(.5, .05, .25, 1), top .35s, height .35s, width .35s; transition-delay: var(--d, 0ms), 0s, 0s, 0s; }
+.book-pos[data-s="start"] .leaf.hard:not(.flipped),
+.book-pos[data-s="end"] .leaf.hard.flipped {
+  top: calc(var(--HARD) * -1); height: calc(var(--PH) + var(--HARD) * 2); width: calc(var(--PW) + var(--HARD));
+}
+
+/* courbure des pages vers la tranche (la page « plonge » sur le côté) */
+.face.page.right::after, .face.page.left::after {
+  content: ''; position: absolute; top: 0; bottom: 0; z-index: 3; pointer-events: none;
+}
+.face.page.right::after {
+  right: 0; width: calc(var(--sr, 0px) * 1.25 + 8px);
+  background: linear-gradient(90deg, transparent, rgba(45, 28, 10, .16) 62%, rgba(45, 28, 10, .34));
+}
+.face.page.left::after {
+  left: 0; width: calc(var(--sl, 0px) * 1.25 + 8px);
+  background: linear-gradient(270deg, transparent, rgba(45, 28, 10, .16) 62%, rgba(45, 28, 10, .34));
+}

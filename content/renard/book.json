@@ -1,0 +1,58 @@
+{
+  "title": "Le Petit Renard et la Lune",
+  "short": "Petit Renard",
+  "subtitle": "Une histoire pour s'endormir",
+  "author": "Texte & dessins : l'atelier Noisette",
+  "genre": "Album jeunesse · dès 3 ans",
+  "keepParagraphs": true,
+  "theme": "renard",
+  "accent": "#ff9a3c",
+  "cover": {
+    "image": "img/cover.svg",
+    "fullBleed": true
+  },
+  "dedication": "Pour toi, qui regardes la lune avant de t'endormir.",
+  "back": {
+    "text": "Une nuit, une grande lumière ronde apparaît au-dessus des collines. Rousseau, le petit renard, court jusqu'à la rivière pour l'attraper…\n\nUne histoire douce, à lire à voix haute, juste avant de fermer les yeux."
+  },
+  "colophon": "Fin de l'histoire. Bonne nuit !",
+  "chapters": [
+    {
+      "title": "Le terrier de Rousseau",
+      "kicker": "Page 1",
+      "file": "text/00-terrier.md",
+      "image": "img/terrier.svg",
+      "imagePos": "top",
+      "caption": "Sous les racines du vieux chêne."
+    },
+    {
+      "title": "Une drôle de lumière",
+      "kicker": "Page 2",
+      "file": "text/01-lumiere.md",
+      "image": "img/lune.svg",
+      "imagePos": "top",
+      "caption": "Qui es-tu ?"
+    },
+    {
+      "title": "La lune dans l'eau",
+      "kicker": "Page 3",
+      "file": "text/02-riviere.md",
+      "image": "img/riviere.svg",
+      "imagePos": "top",
+      "caption": "Plouf !"
+    },
+    {
+      "title": "Chacun sa lune",
+      "kicker": "Page 4",
+      "file": "text/03-hibou.md",
+      "image": "img/hibou.svg",
+      "imagePos": "full",
+      "caption": "Le vieux hibou veille sur la forêt."
+    },
+    {
+      "title": "Bonne nuit",
+      "kicker": "Page 5",
+      "file": "text/04-bonne-nuit.md"
+    }
+  ]
+}

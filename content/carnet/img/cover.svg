@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <g fill="none" stroke="#2f2018" stroke-linecap="round" opacity=".92">
+    <circle cx="130" cy="150" r="104" stroke-width="5"/>
+    <circle cx="130" cy="150" r="92" stroke-width="1.6"/>
+    <circle cx="130" cy="150" r="58" stroke-width="2"/>
+    <path d="M222 112 H292 M226 134 H296 M226 156 H296 M222 178 H292 M216 200 H284" stroke-width="3.6" stroke-dasharray="26 6 14 7 30 5"/>
+  </g>
+  <g fill="#2f2018" font-family="'Courier New', monospace" font-weight="700" text-anchor="middle">
+    <path id="top" d="M60 150 A70 70 0 0 1 200 150" fill="none"/>
+    <path id="bot" d="M48 150 A82 82 0 0 0 212 150" fill="none"/>
+    <text font-size="14" letter-spacing="2"><textPath href="#top" startOffset="50%">PORT · KERLANC</textPath></text>
+    <text font-size="13" letter-spacing="2"><textPath href="#bot" startOffset="50%">ÎLES DU NORD · 29 SEPT</textPath></text>
+    <text x="130" y="146" font-size="22" letter-spacing="1">ARRIVÉE</text>
+    <text x="130" y="168" font-size="12" letter-spacing="3">— 07 : 40 —</text>
+  </g>
+</svg>

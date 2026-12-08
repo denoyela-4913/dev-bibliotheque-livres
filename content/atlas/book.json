@@ -1,0 +1,62 @@
+{
+  "title": "Traité du Ciel",
+  "short": "Traité du Ciel",
+  "subtitle": "où l'on décrit le Soleil, la Terre, Saturne et les Comètes",
+  "author": "par le Sieur de Valmont",
+  "genre": "Astronomie · Livre ancien",
+  "theme": "cuir",
+  "accent": "#c9944f",
+  "cover": {
+    "image": "img/cover.svg",
+    "label": "Livre premier"
+  },
+  "dedication": "À ceux qui veillent encore sous les étoiles.",
+  "back": {
+    "text": "Du Soleil jusqu'aux comètes, ce petit traité parcourt le Ciel en six chapitres : une idée, une mesure, une figure.\n\nOn y trouvera de quoi lire, regarder, et se souvenir que le firmament est la plus ancienne des bibliothèques."
+  },
+  "colophon": "Imprimé à Paris pour l'instruction de la jeunesse studieuse. M.DCC.XLVII.",
+  "chapters": [
+    {
+      "title": "Avant-propos",
+      "kicker": "Avertissement",
+      "file": "text/00-intro.md"
+    },
+    {
+      "title": "Du Soleil",
+      "kicker": "Chapitre premier",
+      "file": "text/01-soleil.md",
+      "image": "img/soleil.svg",
+      "imagePos": "top",
+      "caption": "Le Soleil et sa couronne."
+    },
+    {
+      "title": "De la Terre et de la Lune",
+      "kicker": "Chapitre II",
+      "file": "text/02-terre.md",
+      "image": "img/terre.svg",
+      "imagePos": "top",
+      "caption": "La Terre et la Lune, sans égard aux proportions."
+    },
+    {
+      "title": "De Saturne",
+      "kicker": "Chapitre III",
+      "file": "text/03-saturne.md",
+      "image": "img/saturne.svg",
+      "imagePos": "top",
+      "caption": "Saturne et son anneau."
+    },
+    {
+      "title": "Des Comètes",
+      "kicker": "Chapitre IV",
+      "file": "text/04-cometes.md",
+      "image": "img/comete.svg",
+      "imagePos": "top",
+      "caption": "Chevelure et queues d'une comète."
+    },
+    {
+      "title": "Table des grandeurs",
+      "kicker": "Chapitre V",
+      "file": "text/05-grandeurs.md"
+    }
+  ]
+}

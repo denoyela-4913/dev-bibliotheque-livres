@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ec9ea"/><stop offset="1" stop-color="#dff1f7"/></linearGradient>
+  </defs>
+  <rect width="720" height="420" fill="url(#sky)"/>
+  <g fill="#fff" opacity=".85"><ellipse cx="120" cy="70" rx="80" ry="14"/><ellipse cx="170" cy="56" rx="46" ry="12"/><ellipse cx="560" cy="100" rx="70" ry="12"/></g>
+  <rect y="300" width="720" height="120" fill="#2a7f9a"/>
+  <g fill="none" stroke="#fff" stroke-width="3" opacity=".6" stroke-linecap="round"><path d="M30 330 q14 -10 28 0 t28 0 t28 0"/><path d="M560 340 q14 -10 28 0 t28 0 t28 0"/></g>
+  <!-- falaise herbeuse -->
+  <path d="M0 420 V290 C60 260 140 280 220 300 C300 270 420 300 500 320 C580 296 660 308 720 300 V420Z" fill="#6f9c4a"/>
+  <path d="M0 420 V344 C80 330 180 346 300 340 C420 348 560 336 720 346 V420Z" fill="#7a6a5a"/>
+  <g stroke="#4e7a34" stroke-width="3" stroke-linecap="round"><path d="M80 300l-6 -18M92 296l4 -20M600 316l-6 -18M614 312l6 -20M150 300l-4 -14"/></g>
+  <g fill="#f7c8de"><circle cx="110" cy="298" r="5"/><circle cx="560" cy="318" r="5"/><circle cx="340" cy="306" r="4"/></g>
+  <!-- macareux -->
+  <g transform="translate(340 106)">
+    <path d="M-50 180 C-70 120 -56 60 -10 40 C40 28 76 70 74 130 C74 160 62 178 50 190Z" fill="#202328"/>
+    <path d="M-34 188 C-48 140 -40 96 -4 84 C26 78 44 120 40 190Z" fill="#fbf8f0"/>
+    <path d="M-20 22 C-20 -6 14 -20 40 -6 C66 6 70 40 56 58 C40 78 -4 76 -20 52Z" fill="#202328"/>
+    <path d="M-12 36 C-8 14 14 8 30 14 C50 22 52 44 40 56 C26 70 4 68 -4 56Z" fill="#fbf8f0"/>
+    <circle cx="14" cy="32" r="8" fill="#202328"/><circle cx="16" cy="30" r="2.6" fill="#fff"/>
+    <path d="M6 22 l14 -6 M6 40 l16 4" stroke="#d94b3a" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M30 22 C56 14 92 22 108 50 C90 66 54 68 30 56Z" fill="#f08a24"/>
+    <path d="M30 22 C44 18 62 18 74 24 L70 56 C56 60 42 60 30 56Z" fill="#d94b3a"/>
+    <path d="M70 26 C86 28 100 38 108 50 C100 58 86 62 72 62Z" fill="#ffc533"/>
+    <path d="M-36 120 C-50 150 -48 178 -40 196 C-60 180 -66 140 -50 110Z" fill="#202328"/>
+    <g fill="#f08a24"><path d="M-30 186 l-12 14 h28z"/><path d="M12 188 l-12 14 h28z"/></g>
+  </g>
+  <g fill="none" stroke="#202328" stroke-width="3" stroke-linecap="round"><path d="M80 150 q10 -10 20 0 q10 -10 20 0"/><path d="M600 170 q8 -8 16 0 q8 -8 16 0"/><path d="M520 120 q8 -8 16 0 q8 -8 16 0"/></g>
+</svg>

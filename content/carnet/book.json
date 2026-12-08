@@ -1,0 +1,27 @@
+{
+  "title": "Carnet de bord",
+  "short": "Carnet",
+  "subtitle": "Quinze jours entre phares, falaises et brume — Îles du Nord",
+  "author": "Léna M.",
+  "genre": "Carnet de voyage",
+  "theme": "carnet",
+  "accent": "#e08a3c",
+  "cover": { "image": "img/cover.svg", "label": "Îles du Nord" },
+  "dedication": "Pour le futur moi, qui oublie tout.",
+  "back": {
+    "text": "Un carnet gonflé de sable, de pétales séchés et de listes qu'on n'a jamais suivies.\n\nQuinze jours, un sac à dos, et la règle de ne rien réserver au-delà de la deuxième nuit."
+  },
+  "colophon": "Écrit au crayon, au bord des fossés, sur les ferrys et dans les cafés.",
+  "chapters": [
+    { "title": "Départ", "kicker": "Jour 1", "file": "text/00-depart.md",
+      "image": "img/bateau.svg", "imagePos": "top", "caption": "Le ferry de 7 h 40, un peu trop plein de moutons." },
+    { "title": "Le phare de Kerlanc", "kicker": "Jour 3", "file": "text/01-phare.md",
+      "image": "img/phare.svg", "imagePos": "top", "caption": "112 marches, une lentille ronronnante." },
+    { "title": "Macareux", "kicker": "Jour 6", "file": "text/02-macareux.md",
+      "image": "img/macareux.svg", "imagePos": "top", "caption": "Croquis fait à 5 h du matin, mains gelées." },
+    { "title": "Carte de l'île", "kicker": "Jour 8", "file": "text/03-carte.md",
+      "image": "img/carte.svg", "imagePos": "full", "caption": "Itinéraire du jour 8, dessiné au bord d'un fossé." },
+    { "title": "À ne pas oublier", "kicker": "Jour 9", "file": "text/04-liste.md" },
+    { "title": "Retour", "kicker": "Jour 15", "file": "text/05-retour.md" }
+  ]
+}

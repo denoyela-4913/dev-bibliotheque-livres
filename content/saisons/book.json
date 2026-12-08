@@ -1,0 +1,26 @@
+{
+  "title": "Le Livre des Saisons",
+  "short": "Saisons",
+  "subtitle": "Travaux et jours de l'année, selon l'usage des anciens",
+  "author": "Frère Aldric de Saint-Meurs",
+  "genre": "Manuscrit enluminé",
+  "theme": "manuscrit",
+  "accent": "#4f9a63",
+  "cover": { "image": "img/cover.svg", "label": "Calendrier" },
+  "dedication": "À celui qui lira ces pages à la lueur d'une chandelle.",
+  "back": {
+    "text": "Quatre saisons, quatre médaillons : le printemps des semailles, l'été des moissons, l'automne des vendanges, l'hiver des veillées.\n\nUn calendrier à lire lentement, comme on tourne les pages d'un vieux livre."
+  },
+  "colophon": "Copié à la main, en l'an de grâce M.CCC.XLII. Deo gratias.",
+  "chapters": [
+    { "title": "Prologue", "kicker": "Incipit", "file": "text/00-prologue.md" },
+    { "title": "Le Printemps", "kicker": "Première saison", "file": "text/01-printemps.md",
+      "image": "img/printemps.svg", "imagePos": "top", "caption": "Les vergers en fleurs et le soleil nouveau." },
+    { "title": "L'Été", "kicker": "Deuxième saison", "file": "text/02-ete.md",
+      "image": "img/ete.svg", "imagePos": "top", "caption": "La gerbe dorée et le grand soleil." },
+    { "title": "L'Automne", "kicker": "Troisième saison", "file": "text/03-automne.md",
+      "image": "img/automne.svg", "imagePos": "top", "caption": "La grappe des vendanges." },
+    { "title": "L'Hiver", "kicker": "Quatrième saison", "file": "text/04-hiver.md",
+      "image": "img/hiver.svg", "imagePos": "top", "caption": "Le grand arbre sous la neige et la lune." }
+  ]
+}

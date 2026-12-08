@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1130"/><stop offset="1" stop-color="#03050f"/></linearGradient>
+    <radialGradient id="head" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff"/><stop offset=".25" stop-color="#d6f1ff"/><stop offset=".6" stop-color="#6cc7ff" stop-opacity=".5"/><stop offset="1" stop-color="#6cc7ff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="dust" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe3a3" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></linearGradient>
+    <linearGradient id="ion" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8fd8ff" stop-opacity=".95"/><stop offset="1" stop-color="#4fa8ff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="720" height="420" fill="url(#bg)"/>
+  <g fill="#fff"><circle cx="60" cy="40" r="1.6"/><circle cx="160" cy="170" r="1.2"/><circle cx="290" cy="60" r="1.5"/><circle cx="470" cy="40" r="1.2"/><circle cx="640" cy="110" r="1.6"/><circle cx="690" cy="260" r="1.2"/><circle cx="560" cy="360" r="1.4"/><circle cx="360" cy="360" r="1.2"/><circle cx="90" cy="300" r="1.5"/><circle cx="660" cy="40" r="1"/><circle cx="240" cy="250" r="1"/></g>
+  <!-- queue de poussière (courbe) -->
+  <path d="M520 300 C420 290 280 230 120 90 C250 150 380 200 560 330Z" fill="url(#dust)"/>
+  <path d="M520 290 C440 280 330 220 230 120 C320 170 420 230 548 322Z" fill="url(#dust)" opacity=".7"/>
+  <!-- queue ionique (droite) -->
+  <path d="M530 300 L20 130 L40 180Z" fill="url(#ion)"/>
+  <path d="M540 304 L130 150 L140 178Z" fill="#c9ecff" opacity=".35"/>
+  <!-- chevelure + noyau -->
+  <circle cx="548" cy="316" r="92" fill="url(#head)"/>
+  <circle cx="548" cy="316" r="16" fill="#fff"/>
+  <circle cx="548" cy="316" r="7" fill="#b9c4d4"/>
+  <!-- direction du Soleil -->
+  <path d="M640 380 L690 400" stroke="#ffb454" stroke-width="2" stroke-linecap="round"/><circle cx="700" cy="404" r="9" fill="#ffb454"/>
+  <text x="660" y="372" font-family="'Courier New', monospace" font-size="12" fill="#ffb454" text-anchor="middle">vers le Soleil</text>
+</svg>

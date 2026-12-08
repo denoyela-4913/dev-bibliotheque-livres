@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="p" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#f1e4c0"/><stop offset="1" stop-color="#d9c493"/></radialGradient>
+  </defs>
+  <rect width="720" height="420" fill="url(#p)"/>
+  <g stroke="#4b2f17" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- brumelle -->
+    <path d="M120 390 C116 320 130 250 118 170"/>
+    <path d="M120 330 C90 320 70 300 62 276 C92 280 112 300 120 330Z" fill="#a9b79a"/>
+    <path d="M122 280 C152 268 172 246 178 220 C146 228 128 250 122 280Z" fill="#a9b79a"/>
+    <path d="M118 210 C96 196 86 174 90 152 C110 160 120 182 118 210Z" fill="#a9b79a"/>
+    <g fill="#c9c3d8"><circle cx="118" cy="162" r="14"/><circle cx="100" cy="150" r="10"/><circle cx="138" cy="148" r="10"/><circle cx="118" cy="140" r="9"/></g>
+    <circle cx="118" cy="158" r="5" fill="#7b1e2b"/>
+    <!-- cloche-lune -->
+    <path d="M360 392 C366 330 352 270 372 200 C382 160 410 130 440 120"/>
+    <path d="M440 120 C452 120 470 128 478 140"/>
+    <path d="M360 330 C330 320 316 300 316 278 C344 284 360 304 360 330Z" fill="#a9b79a"/>
+    <path d="M372 270 C402 262 420 244 424 222 C396 226 378 244 372 270Z" fill="#a9b79a"/>
+    <g fill="#f6efe0">
+      <path d="M430 128 C410 130 404 160 410 178 C428 186 448 182 454 164 C456 148 450 132 430 128Z"/>
+      <path d="M462 146 C442 150 440 178 448 194 C464 200 482 192 484 176 C484 160 478 148 462 146Z"/>
+      <path d="M396 150 C380 156 380 180 388 194 C402 198 414 190 416 176 C416 164 410 152 396 150Z"/>
+    </g>
+    <!-- chapeau-de-spectre -->
+    <path d="M590 392 C594 350 588 316 592 290" stroke-width="3"/>
+    <path d="M540 292 C540 236 640 236 646 292 C620 304 566 304 540 292Z" fill="#e8dfc8"/>
+    <g fill="#8a5a34" stroke="none"><circle cx="570" cy="268" r="8"/><circle cx="604" cy="256" r="6"/><circle cx="624" cy="276" r="7"/><circle cx="588" cy="282" r="5"/></g>
+    <path d="M572 292 C580 304 600 308 612 292" fill="none"/>
+    <path d="M520 392 C540 380 560 388 580 380 M610 382 C630 388 650 378 676 392" stroke-width="2"/>
+  </g>
+  <g font-family="Georgia, 'Times New Roman', serif" font-style="italic" fill="#4b2f17" font-size="22" text-anchor="middle">
+    <text x="118" y="412">brumelle</text><text x="400" y="412">cloche-lune</text><text x="596" y="412" font-size="20">chapeau-de-spectre</text>
+  </g>
+  <g fill="#7b1e2b" opacity=".35"><circle cx="270" cy="60" r="22"/><circle cx="660" cy="88" r="14"/></g>
+</svg>

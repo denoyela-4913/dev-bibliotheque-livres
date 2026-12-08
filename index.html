@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#15110f">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bibliothèque — livres à feuilleter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&family=Cinzel+Decorative:wght@400;700&family=IM+Fell+English:ital@0;1&family=IM+Fell+DW+Pica:ital@0;1&family=IM+Fell+English+SC&family=IM+Fell+Great+Primer+SC&family=UnifrakturMaguntia&family=Caveat:wght@500;700&family=Kalam:wght@300;400;700&family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="css/book.css">
+<link rel="stylesheet" href="css/volume.css">
+<link rel="stylesheet" href="css/themes.css">
+</head>
+<body data-theme="grimoire">
+<div id="app">
+
+  <header class="topbar">
+    <button class="chip" id="btn-shelf" type="button" aria-label="Ouvrir la bibliothèque">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16M9 4v16M14 6l4.5 14M4 20h16"/></svg>
+      <span>Bibliothèque</span>
+    </button>
+    <nav class="switcher" id="switcher" aria-label="Choisir un livre"></nav>
+    <button class="chip" id="btn-toc" type="button" aria-label="Aller au sommaire">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span>Sommaire</span>
+    </button>
+    <button class="chip" id="btn-theme" type="button" aria-label="Choisir le thème" aria-haspopup="true" aria-expanded="false">
+      <i id="theme-sw" class="sw"></i><span id="theme-label">Thème</span>
+    </button>
+    <div class="menu menu-theme" id="theme-menu" role="menu" hidden></div>
+    <button class="chip" id="btn-export" type="button" aria-label="Exporter ce livre" aria-haspopup="true" aria-expanded="false">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>
+      <span>Exporter</span>
+    </button>
+    <div class="menu" id="export-menu" role="menu" hidden>
+      <button type="button" role="menuitem" data-act="pdf"><b>Ce livre en PDF</b><small>Une page par face, sommaire cliquable. Dans la fenêtre d'impression : « Enregistrer au format PDF ».</small></button>
+      <button type="button" role="menuitem" data-act="html"><b>Ce livre en page HTML autonome</b><small>Un seul fichier qui s'ouvre par double-clic, hors ligne.</small></button>
+      <button type="button" role="menuitem" data-act="html-all"><b>Toute la bibliothèque en HTML</b><small>Tous les livres dans un seul fichier.</small></button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="book-pos" id="book-pos">
+      <div class="vol" aria-hidden="true"><i class="v-board"></i><i class="v-block"></i></div>
+      <div class="book" id="book"></div>
+    </div>
+    <button class="edge prev" id="edge-prev" type="button" aria-label="Page précédente">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="edge next" id="edge-next" type="button" aria-label="Page suivante">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <div class="loading" id="loading" role="status"><div class="spin"></div><p id="loading-msg">Chargement de la bibliothèque…</p></div>
+  </main>
+
+  <footer class="controls">
+    <button class="ctl" id="btn-first" type="button" aria-label="Première page" title="Couverture">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6l-6 6 6 6M10 6l-6 6 6 6"/></svg>
+    </button>
+    <button class="ctl" id="btn-prev" type="button" aria-label="Page précédente">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <div class="progress">
+      <input type="range" id="slider" min="0" max="0" value="0" step="1" aria-label="Aller à une page">
+      <div id="pageinfo" aria-live="polite">—</div>
+    </div>
+    <button class="ctl" id="btn-next" type="button" aria-label="Page suivante">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <button class="ctl only-book" id="btn-toc2" type="button" aria-label="Sommaire" title="Sommaire">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    </button>
+    <button class="ctl" id="btn-view" type="button" data-v="auto" aria-label="Afficher 1 ou 2 pages" title="1 page / 2 pages">
+      <svg class="ic-two" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 6c-2-1.3-5-1.6-8-1v13c3-.6 6-.3 8 1 2-1.3 5-1.6 8-1V5c-3-.6-6-.3-8 1zM12 6v13"/></svg>
+      <svg class="ic-one" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="6" y="4" width="12" height="16" rx="1.5"/></svg>
+    </button>
+    <button class="ctl" id="btn-zoom" type="button" aria-label="Zoom" aria-pressed="false" title="Zoomer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path class="z-h" d="M7.5 10.5h6"/><path class="z-v" d="M10.5 7.5v6"/></svg>
+    </button>
+    <button class="ctl" id="btn-last" type="button" aria-label="Dernière page" title="Quatrième de couverture">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l6 6-6 6M14 6l6 6-6 6"/></svg>
+    </button>
+  </footer>
+
+  <section class="shelf" id="shelf" hidden aria-label="Bibliothèque">
+    <div class="shelf-inner">
+      <h2>La bibliothèque</h2>
+      <p>Choisis un livre pour l'ouvrir.</p>
+      <div class="shelf-grid" id="shelf-grid"></div>
+      <button class="chip shelf-close" id="shelf-close" type="button">Fermer</button>
+    </div>
+  </section>
+</div>
+<script src="js/book.js" defer></script>
+<script src="js/export.js" defer></script>
+</body>
+</html>

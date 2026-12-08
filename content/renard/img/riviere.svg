@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2766"/><stop offset="1" stop-color="#5a56b0"/></linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4a9a"/><stop offset="1" stop-color="#16285e"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6cf" stop-opacity=".8"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="720" height="420" fill="url(#sky)"/>
+  <g fill="#fff"><circle cx="70" cy="50" r="2"/><circle cx="190" cy="90" r="1.5"/><circle cx="300" cy="40" r="2"/><circle cx="520" cy="60" r="1.6"/><circle cx="640" cy="110" r="2"/><circle cx="420" cy="30" r="1.4"/></g>
+  <circle cx="470" cy="76" r="44" fill="#fff6d6"/><circle cx="470" cy="76" r="90" fill="url(#glow)"/>
+  <path d="M0 210 C120 186 260 190 380 208 C500 188 620 190 720 210 V230 H0Z" fill="#232e6a"/>
+  <rect y="226" width="720" height="194" fill="url(#water)"/>
+  <!-- reflet cassé de la lune -->
+  <g fill="#fff6d6" opacity=".92"><ellipse cx="470" cy="290" rx="40" ry="9"/><ellipse cx="438" cy="318" rx="22" ry="6"/><ellipse cx="510" cy="324" rx="26" ry="6"/><ellipse cx="470" cy="352" rx="34" ry="6"/><ellipse cx="408" cy="296" rx="12" ry="4"/><ellipse cx="540" cy="296" rx="14" ry="4"/></g>
+  <g fill="none" stroke="#fff6d6" stroke-width="2.4" opacity=".5"><ellipse cx="470" cy="320" rx="90" ry="22"/><ellipse cx="470" cy="320" rx="140" ry="34"/></g>
+  <!-- berge -->
+  <path d="M0 420 V300 C60 290 150 296 230 318 C260 330 280 360 270 420Z" fill="#2f6a58"/>
+  <g stroke="#1d4a3c" stroke-width="3" stroke-linecap="round" fill="none"><path d="M20 310 l-4 -26 M36 312 l2 -30 M56 308 l-3 -24 M230 330 l6 -26 M246 338 l-2 -28"/></g>
+  <!-- renard de profil, se penche -->
+  <g transform="translate(215 292)">
+    <path d="M-86 40 C-130 34 -150 -4 -134 -36 C-118 -22 -108 -4 -90 12Z" fill="#ef7d1f"/>
+    <path d="M-134 -36 C-142 -52 -130 -64 -120 -62 C-122 -48 -118 -38 -110 -28Z" fill="#fff5e4"/>
+    <path d="M-92 44 C-96 -2 -64 -22 -30 -12 C0 -4 20 22 16 44Z" fill="#ef7d1f"/>
+    <path d="M-60 44 C-60 20 -40 6 -20 8 C0 10 8 26 6 44Z" fill="#fff5e4"/>
+    <ellipse cx="-68" cy="46" rx="14" ry="7" fill="#4b2a1a"/><ellipse cx="-10" cy="46" rx="14" ry="7" fill="#4b2a1a"/>
+    <!-- tête penchée vers l'eau -->
+    <g transform="translate(18 -2) rotate(28)">
+      <path d="M-10 -26 L-6 -66 L14 -48 C22 -50 32 -46 40 -40 L66 -24 C78 -18 78 -4 66 2 L36 10 C10 14 -10 4 -10 -14Z" fill="#ef7d1f"/>
+      <path d="M-2 -38 L0 -58 L10 -46Z" fill="#4b2a1a"/>
+      <path d="M36 10 C54 8 70 2 66 2 C74 -6 70 -18 62 -22 L50 -8Z" fill="#fff5e4"/>
+      <circle cx="74" cy="-8" r="5" fill="#2b1810"/>
+      <ellipse cx="26" cy="-20" rx="5.5" ry="7" fill="#fff"/><circle cx="29" cy="-18" r="3.6" fill="#2b1810"/><circle cx="30" cy="-20" r="1.2" fill="#fff"/>
+    </g>
+  </g>
+  <g fill="#ffe14a" opacity=".9"><circle cx="330" cy="250" r="3"/><circle cx="600" cy="270" r="2.6"/><circle cx="660" cy="248" r="2.2"/><circle cx="100" cy="270" r="2.4"/></g>
+</svg>

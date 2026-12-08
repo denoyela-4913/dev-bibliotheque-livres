@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 640" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="parch" cx=".5" cy=".48" r=".75"><stop offset="0" stop-color="#f1e3bd"/><stop offset=".7" stop-color="#dcc590"/><stop offset="1" stop-color="#8a5a2a"/></radialGradient>
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="3" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="6"/></filter>
+  </defs>
+  <rect width="440" height="640" fill="url(#parch)"/>
+  <g filter="url(#rough)">
+    <path d="M40 60 H400 V580 H40Z" fill="none" stroke="#5a3a1c" stroke-width="2"/>
+    <path d="M48 68 H392 V572 H48Z" fill="none" stroke="#5a3a1c" stroke-width=".8"/>
+  </g>
+  <!-- eaux -->
+  <g fill="#a5bdb4" stroke="#43605a" stroke-width="1.6" opacity=".95">
+    <path d="M90 160 C60 190 80 240 130 240 C180 240 210 210 190 176 C170 140 120 130 90 160Z"/>
+    <path d="M270 120 C240 140 250 180 290 188 C340 196 380 170 360 136 C340 104 296 100 270 120Z"/>
+    <path d="M70 340 C50 380 90 420 140 410 C190 400 200 360 170 336 C140 312 90 310 70 340Z"/>
+    <path d="M300 300 C270 330 290 380 340 384 C390 388 400 340 372 308 C350 284 318 282 300 300Z"/>
+    <path d="M190 470 C160 490 180 530 230 532 C280 534 300 500 276 474 C256 452 214 452 190 470Z"/>
+  </g>
+  <g stroke="#43605a" stroke-width="1" opacity=".7"><path d="M100 170h60M96 186h70M110 202h54"/><path d="M270 140h60M262 156h80"/><path d="M80 350h70M76 366h80M90 382h60"/><path d="M310 316h56M306 332h66"/></g>
+  <!-- roseaux -->
+  <g stroke="#3d4a2a" stroke-width="1.6" fill="none" stroke-linecap="round">
+    <path d="M210 250v-20M216 252v-24M222 250v-18"/><path d="M110 270v-18M116 272v-22"/><path d="M360 230v-20M366 232v-22M372 230v-18"/>
+    <path d="M230 360v-20M236 362v-24"/><path d="M60 460v-18M66 462v-22M72 460v-16"/><path d="M350 470v-20M356 472v-24"/>
+  </g>
+  <!-- collines -->
+  <g stroke="#5a3a1c" stroke-width="1.4" fill="none"><path d="M40 560 Q70 520 100 560"/><path d="M80 570 Q120 510 160 570"/><path d="M300 100 Q330 70 360 100"/><path d="M340 108 Q370 80 392 108"/></g>
+  <!-- arbres -->
+  <g fill="#566b3c" stroke="#33421f" stroke-width="1"><path d="M150 290 l12 28 h-24z"/><path d="M178 304 l10 24 h-20z"/><path d="M310 410 l12 28 h-24z"/><path d="M336 426 l10 24 h-20z"/><path d="M120 520 l12 28 h-24z"/></g>
+  <!-- piste des passeurs -->
+  <path d="M70 540 C120 500 140 450 210 436 C280 422 250 360 200 332 C150 304 220 262 250 230 C280 198 330 214 340 178" fill="none" stroke="#7b1e2b" stroke-width="2.6" stroke-dasharray="2 7" stroke-linecap="round"/>
+  <!-- croix -->
+  <g stroke="#7b1e2b" stroke-width="5" stroke-linecap="round"><path d="M322 236l22 22M344 236l-22 22"/></g>
+  <circle cx="333" cy="247" r="20" fill="none" stroke="#7b1e2b" stroke-width="1.4" stroke-dasharray="3 4"/>
+  <!-- boussole -->
+  <g transform="translate(350 520)">
+    <circle r="34" fill="none" stroke="#5a3a1c" stroke-width="1.6"/><circle r="26" fill="none" stroke="#5a3a1c" stroke-width=".8"/>
+    <path d="M0 -44 L7 0 L0 44 L-7 0Z" fill="#5a3a1c"/><path d="M-44 0 L0 -7 L44 0 L0 7Z" fill="#a8895a" stroke="#5a3a1c" stroke-width=".8"/>
+    <path d="M0 -44 L7 0 L-7 0Z" fill="#7b1e2b"/>
+    <text y="-52" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#5a3a1c">N</text>
+  </g>
+  <!-- titres -->
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#3a2410" text-anchor="middle">
+    <text x="220" y="104" font-size="26" font-weight="700" letter-spacing="3">MARAIS D'AELMOR</text>
+    <text x="220" y="124" font-size="13" font-style="italic" opacity=".8">relevé de mémoire par M. O. Vael</text>
+    <text x="140" y="270" font-size="13" font-style="italic">Mare Grise</text>
+    <text x="324" y="214" font-size="12" font-style="italic" fill="#7b1e2b">ici, le Spectre</text>
+    <text x="120" y="440" font-size="13" font-style="italic">Fosse aux Brumes</text>
+    <text x="236" y="556" font-size="13" font-style="italic">Gué de Brenn</text>
+    <text x="90" y="604" font-size="12" opacity=".75">← vers le hameau</text>
+  </g>
+</svg>

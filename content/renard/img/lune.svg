@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2766"/><stop offset=".6" stop-color="#4a4fa8"/><stop offset="1" stop-color="#8a6fc0"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6cf" stop-opacity=".9"/><stop offset=".45" stop-color="#ffe7a8" stop-opacity=".28"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="720" height="420" fill="url(#sky)"/>
+  <g fill="#fff"><circle cx="60" cy="50" r="2"/><circle cx="140" cy="120" r="1.5"/><circle cx="220" cy="40" r="2.2"/><circle cx="300" cy="100" r="1.5"/><circle cx="640" cy="70" r="2"/><circle cx="690" cy="170" r="1.6"/><circle cx="580" cy="30" r="1.6"/><circle cx="100" cy="220" r="1.4"/><circle cx="260" cy="190" r="1.2"/></g>
+  <g fill="#ffe08a"><path d="M180 90l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M660 250l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M60 150l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/></g>
+  <circle cx="470" cy="150" r="210" fill="url(#glow)"/>
+  <circle cx="470" cy="150" r="104" fill="#fff6d6"/>
+  <g fill="#f1e2b4" opacity=".75"><circle cx="438" cy="120" r="18"/><circle cx="500" cy="176" r="22"/><circle cx="460" cy="186" r="10"/><circle cx="508" cy="112" r="9"/></g>
+  <path d="M0 330 C100 290 200 296 300 326 C420 290 560 296 720 336 V420 H0Z" fill="#2a3470"/>
+  <path d="M0 372 C120 346 260 354 400 376 C520 354 640 358 720 372 V420 H0Z" fill="#1f2858"/>
+  <!-- renard vu de dos, regarde la lune -->
+  <g transform="translate(250 360) scale(.95)">
+    <path d="M-36 60 C-60 56 -108 40 -112 -4 C-106 -22 -88 -14 -64 8 C-50 20 -42 34 -30 40Z" fill="#ef7d1f"/>
+    <path d="M-112 -4 C-118 -22 -108 -34 -96 -34 C-98 -20 -94 -8 -84 2Z" fill="#fff5e4"/>
+    <path d="M-34 62 C-44 20 -26 -4 0 -4 C26 -4 44 20 34 62Z" fill="#ef7d1f"/>
+    <path d="M-40 -24 L-38 -76 L-12 -54 C-4 -57 4 -57 12 -54 L38 -76 L40 -24 C40 -2 22 10 0 10 C-22 10 -40 -2 -40 -24Z" fill="#ef7d1f" transform="translate(0 -8) rotate(8)"/>
+    <path d="M-30 -38 L-30 -64 L-16 -50Z" fill="#4b2a1a" transform="translate(0 -8) rotate(8)"/><path d="M30 -38 L30 -64 L16 -50Z" fill="#4b2a1a" transform="translate(0 -8) rotate(8)"/>
+    <ellipse cx="-18" cy="64" rx="14" ry="7" fill="#4b2a1a"/><ellipse cx="18" cy="64" rx="14" ry="7" fill="#4b2a1a"/>
+  </g>
+  <g fill="#fff6d6" opacity=".9"><circle cx="360" cy="270" r="2"/><circle cx="560" cy="300" r="2.4"/><circle cx="640" cy="280" r="1.6"/></g>
+</svg>

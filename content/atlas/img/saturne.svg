@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070b22"/><stop offset="1" stop-color="#02030c"/></linearGradient>
+    <linearGradient id="bands" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b79a68"/><stop offset=".18" stop-color="#e8d3a0"/><stop offset=".32" stop-color="#c9a96e"/><stop offset=".5" stop-color="#f1dfae"/><stop offset=".68" stop-color="#c8a76c"/><stop offset=".84" stop-color="#e4cd98"/><stop offset="1" stop-color="#9c8052"/>
+    </linearGradient>
+    <radialGradient id="shade" cx=".32" cy=".28" r=".95"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a7452"/><stop offset=".5" stop-color="#e9d6a6"/><stop offset="1" stop-color="#8a7452"/></linearGradient>
+    <clipPath id="front"><rect x="0" y="210" width="720" height="260"/></clipPath>
+    <clipPath id="planet"><circle cx="360" cy="210" r="104"/></clipPath>
+  </defs>
+  <rect width="720" height="420" fill="url(#bg)"/>
+  <g fill="#fff"><circle cx="60" cy="50" r="1.5"/><circle cx="150" cy="120" r="1.2"/><circle cx="640" cy="60" r="1.7"/><circle cx="690" cy="160" r="1.2"/><circle cx="90" cy="340" r="1.4"/><circle cx="600" cy="360" r="1.3"/><circle cx="250" cy="30" r="1"/><circle cx="540" cy="30" r="1.2"/><circle cx="30" cy="220" r="1.1"/></g>
+  <g transform="rotate(-17 360 210)">
+    <!-- anneaux (arrière) -->
+    <g fill="none">
+      <ellipse cx="360" cy="210" rx="250" ry="62" stroke="#7d6a4a" stroke-width="12" opacity=".55"/>
+      <ellipse cx="360" cy="210" rx="224" ry="55" stroke="url(#ring)" stroke-width="22" opacity=".9"/>
+      <ellipse cx="360" cy="210" rx="190" ry="46" stroke="#b9a273" stroke-width="10" opacity=".8"/>
+      <ellipse cx="360" cy="210" rx="170" ry="41" stroke="#d9c796" stroke-width="7" opacity=".7"/>
+    </g>
+    <!-- planète -->
+    <circle cx="360" cy="210" r="104" fill="url(#bands)"/>
+    <circle cx="360" cy="210" r="104" fill="url(#shade)"/>
+    <!-- ombre des anneaux sur la planète -->
+    <g clip-path="url(#planet)"><ellipse cx="360" cy="236" rx="150" ry="26" fill="#000" opacity=".28"/></g>
+    <!-- anneaux (avant) -->
+    <g clip-path="url(#front)" fill="none">
+      <ellipse cx="360" cy="210" rx="250" ry="62" stroke="#7d6a4a" stroke-width="12" opacity=".55"/>
+      <ellipse cx="360" cy="210" rx="224" ry="55" stroke="url(#ring)" stroke-width="22" opacity=".95"/>
+      <ellipse cx="360" cy="210" rx="190" ry="46" stroke="#b9a273" stroke-width="10" opacity=".9"/>
+      <ellipse cx="360" cy="210" rx="170" ry="41" stroke="#d9c796" stroke-width="7" opacity=".8"/>
+    </g>
+  </g>
+  <!-- Titan -->
+  <circle cx="610" cy="300" r="9" fill="#d9a441"/><circle cx="610" cy="300" r="9" fill="url(#shade)"/>
+  <text x="626" y="322" font-family="'Courier New', monospace" font-size="12" fill="#4fd1ff">Titan</text>
+</svg>

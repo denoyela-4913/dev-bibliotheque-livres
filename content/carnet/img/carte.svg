@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 640" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="9" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="5"/></filter>
+    <pattern id="waves" width="40" height="22" patternUnits="userSpaceOnUse"><path d="M0 12 q10 -10 20 0 t20 0" fill="none" stroke="#6fb0c4" stroke-width="2" stroke-linecap="round"/></pattern>
+  </defs>
+  <rect width="440" height="640" fill="#f2e6c9"/>
+  <rect width="440" height="640" fill="url(#waves)" opacity=".55"/>
+  <g filter="url(#rough)">
+    <path d="M110 110 C150 70 230 74 280 100 C340 112 380 170 350 230 C390 270 380 340 330 372 C350 430 310 500 240 520 C200 560 130 540 110 490 C70 470 50 410 80 370 C50 320 70 250 100 220 C80 180 80 140 110 110Z" fill="#e9d9ae" stroke="#5a4328" stroke-width="3"/>
+    <path d="M128 130 C160 100 226 104 266 124 C320 134 350 176 326 224 C360 262 350 322 312 350 C330 400 296 466 236 486 C204 516 150 506 134 468 C100 450 86 404 108 372 C84 330 98 268 124 240 C106 204 108 160 128 130Z" fill="#cfdfa0" opacity=".85"/>
+  </g>
+  <!-- collines -->
+  <g fill="none" stroke="#5a7a3a" stroke-width="2.4" stroke-linecap="round"><path d="M150 190 q22 -34 44 0"/><path d="M190 200 q26 -40 52 0"/><path d="M250 176 q20 -30 40 0"/></g>
+  <!-- tourbière -->
+  <g fill="#8a7a56" opacity=".7"><circle cx="270" cy="330" r="22"/><circle cx="300" cy="352" r="16"/><circle cx="246" cy="360" r="12"/></g>
+  <text x="274" y="334" font-family="'Comic Sans MS','Segoe Print',cursive" font-size="12" fill="#3b3226" text-anchor="middle">tourbière</text>
+  <!-- phare -->
+  <g transform="translate(168 412)"><path d="M-8 0 L-4 -34 H4 L8 0Z" fill="#fff" stroke="#3b3226" stroke-width="2"/><path d="M-5 -14 H5 L6 -8 H-6Z" fill="#c8402f"/><rect x="-5" y="-42" width="10" height="9" fill="#ffd34d" stroke="#3b3226" stroke-width="2"/></g>
+  <!-- village -->
+  <g fill="#c8402f" stroke="#3b3226" stroke-width="2"><path d="M128 292 l12 -12 l12 12z"/><path d="M156 304 l12 -12 l12 12z"/><path d="M134 314 l10 -10 l10 10z"/></g>
+  <rect x="130" y="292" width="20" height="12" fill="#fff6dd" stroke="#3b3226" stroke-width="2"/><rect x="158" y="304" width="20" height="12" fill="#fff6dd" stroke="#3b3226" stroke-width="2"/>
+  <text x="152" y="336" font-family="'Comic Sans MS','Segoe Print',cursive" font-size="13" fill="#3b3226" text-anchor="middle">village</text>
+  <!-- chemin -->
+  <path d="M152 322 C150 360 190 380 210 350 C230 320 280 310 260 270 C246 244 290 240 300 214" fill="none" stroke="#c8402f" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/>
+  <!-- croix crique -->
+  <path d="M296 196 l22 22 M318 196 l-22 22" stroke="#c8402f" stroke-width="6" stroke-linecap="round"/>
+  <text x="330" y="190" font-family="'Comic Sans MS','Segoe Print',cursive" font-size="13" fill="#c8402f">la crique !</text>
+  <!-- bateau + poisson -->
+  <g transform="translate(60 160)" fill="none" stroke="#3b3226" stroke-width="2.4" stroke-linecap="round"><path d="M0 12 h34 l-6 10 h-22z" fill="#fff"/><path d="M17 12 V-12 L32 8Z" fill="#fff"/></g>
+  <g transform="translate(360 480)" fill="none" stroke="#3b3226" stroke-width="2.4" stroke-linecap="round"><path d="M0 0 q16 -12 32 0 q-16 12 -32 0z M32 0 l10 -8 v16z" fill="#f5b25a"/><circle cx="8" cy="-1" r="1.6" fill="#3b3226"/></g>
+  <!-- boussole -->
+  <g transform="translate(366 90)" stroke="#3b3226" stroke-width="2" fill="none"><circle r="26"/><path d="M0 -34 L6 0 L0 34 L-6 0Z" fill="#c8402f"/><path d="M-34 0 L0 -5 L34 0 L0 5Z" fill="#f2e6c9"/></g>
+  <text x="366" y="48" font-family="'Comic Sans MS','Segoe Print',cursive" font-size="16" font-weight="700" fill="#3b3226" text-anchor="middle">N</text>
+  <text x="220" y="606" font-family="'Comic Sans MS','Segoe Print',cursive" font-size="20" fill="#1f5673" text-anchor="middle" transform="rotate(-2 220 606)">île de Kerlanc — pas à l'échelle</text>
+  <text x="70" y="70" font-family="'Comic Sans MS','Segoe Print',cursive" font-size="14" fill="#6a8a3a" transform="rotate(-6 70 70)">Nord = vers les macareux</text>
+</svg>
