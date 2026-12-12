@@ -1,0 +1,57 @@
+{
+  "title": "Mon objet graphique",
+  "short": "Mon objet graphi",
+  "author": "Cassandra DENOYEL",
+  "genre": "Importé depuis un PDF (mise en page conservée)",
+  "theme": "grimoire",
+  "accent": "#7a1f2e",
+  "cover": {
+    "label": ""
+  },
+  "layout": "sheets",
+  "chapters": [
+    {
+      "title": "Mon objet graphique",
+      "kicker": "Pages 1–2",
+      "sheets": [
+        "sheets/p01.sheet.svg",
+        "sheets/p02.sheet.svg"
+      ]
+    },
+    {
+      "title": "Le gauffrage",
+      "kicker": "Page 3",
+      "sheets": [
+        "sheets/p03.sheet.svg"
+      ]
+    },
+    {
+      "title": "Évocation sentimentale",
+      "kicker": "Page 4",
+      "sheets": [
+        "sheets/p04.sheet.svg"
+      ]
+    },
+    {
+      "title": "Un peu plus sur l’Impressionnisme, inspiration pour la création de cet objet",
+      "kicker": "Pages 5–6",
+      "sheets": [
+        "sheets/p05.sheet.svg",
+        "sheets/p06.sheet.svg"
+      ]
+    },
+    {
+      "title": "Nous pouvons alors nous questionner sur l’évolution de ce courant qui a marqué tant d’esprit…",
+      "kicker": "Pages 7–8",
+      "sheets": [
+        "sheets/p07.sheet.svg",
+        "sheets/p08.sheet.svg"
+      ]
+    }
+  ],
+  "source": {
+    "pdf": "MonObjetGraphique_Cdenoyel_v3.pdf",
+    "sha1": "066ea2cbe6789656b1fdfae9c304c9370180c28f"
+  },
+  "generated": true
+}
